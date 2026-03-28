@@ -29,7 +29,7 @@ namespace Симулятор_простого_рестарана_2
             int KolichestvoZakaz = chicken + egg + 1;
             MenuRestarana[] zakaz = new MenuRestarana[KolichestvoZakaz];
 
-            int a = 0;
+            int a =0;
 
             for(int i=0; i<chicken; i++)
             {
@@ -53,7 +53,7 @@ namespace Симулятор_простого_рестарана_2
 
             for(int i=0; i<KolichestvoKlientov; i++)
             {
-                foreach(MenuRestarana j in Menu[i])
+                foreach(var j in Menu[i])
                 {
                     if(j == MenuRestarana.Chicken)
                     {
@@ -76,14 +76,15 @@ namespace Симулятор_простого_рестарана_2
         public string RazdaemKlientu()
         {
             string result = "";
+            int chicken = 0;
+            int egg = 0;
+            MenuRestarana napitok = MenuRestarana.NoDrink;
 
-            for(int i=0; i<KolichestvoKlientov; i++)
+            for (int i=0; i<KolichestvoKlientov; i++)
             {
-                int chicken = 0;
-                int egg = 0;
-                MenuRestarana napitok = MenuRestarana.NoDrink;
+               
 
-                foreach(MenuRestarana j in Menu[i])
+                foreach(var j in Menu[i])
                 {
                     if (j == MenuRestarana.Chicken)
                     {
